@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "question": "What is the chemical symbol for Gold?",
+    "options": ["Go", "Gd", "Au", "Ag"],
+    "answer": "Au",
+    "explanation": "Gold's symbol 'Au' comes from its Latin name 'Aurum'.",
+    "category": "Periodic Table"
+  },
+  {
+    "id": 2,
+    "question": "What is the atomic number of Carbon?",
+    "options": ["4", "6", "8", "12"],
+    "answer": "6",
+    "explanation": "Carbon (C) has 6 protons in its nucleus, giving it atomic number 6.",
+    "category": "Periodic Table"
+  },
+  {
+    "id": 3,
+    "question": "What is the pH of pure water at 25°C?",
+    "options": ["0", "5", "7", "14"],
+    "answer": "7",
+    "explanation": "Pure water is neutral with a pH of exactly 7 at 25°C because [H⁺] = [OH⁻] = 1×10⁻⁷ mol/L.",
+    "category": "pH"
+  },
+  {
+    "id": 4,
+    "question": "A solution with pH < 7 is classified as:",
+    "options": ["Basic", "Neutral", "Acidic", "Salt solution"],
+    "answer": "Acidic",
+    "explanation": "pH < 7 means [H⁺] > [OH⁻], which defines an acidic solution.",
+    "category": "pH"
+  },
+  {
+    "id": 5,
+    "question": "Which indicator is used in a strong acid–strong base titration?",
+    "options": ["Starch", "Methyl orange", "Phenolphthalein", "Either methyl orange or phenolphthalein"],
+    "answer": "Either methyl orange or phenolphthalein",
+    "explanation": "For strong acid–strong base titrations, both methyl orange and phenolphthalein work because the equivalence point pH change is sharp.",
+    "category": "Titration"
+  },
+  {
+    "id": 6,
+    "question": "What is the molar mass of water (H₂O)?",
+    "options": ["16 g/mol", "18 g/mol", "20 g/mol", "17 g/mol"],
+    "answer": "18 g/mol",
+    "explanation": "H₂O: (2 × 1.008) + 15.999 ≈ 18.015 g/mol ≈ 18 g/mol.",
+    "category": "Molar Mass"
+  },
+  {
+    "id": 7,
+    "question": "In the reaction Zn + CuSO₄ → ZnSO₄ + Cu, what type of reaction is this?",
+    "options": ["Combination", "Decomposition", "Displacement", "Double Displacement"],
+    "answer": "Displacement",
+    "explanation": "Zinc displaces copper from copper sulfate solution because zinc is higher in the reactivity series than copper.",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 8,
+    "question": "What gas is produced at the cathode during electrolysis of water?",
+    "options": ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"],
+    "answer": "Hydrogen",
+    "explanation": "At the cathode (negative electrode), H⁺ ions are reduced to form hydrogen gas (H₂).",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 9,
+    "question": "What is the valency of Calcium (Ca)?",
+    "options": ["1", "2", "3", "4"],
+    "answer": "2",
+    "explanation": "Calcium (Ca) is in Group 2 of the periodic table and has a valency (combining capacity) of 2.",
+    "category": "Periodic Table"
+  },
+  {
+    "id": 10,
+    "question": "The formula for sulfuric acid is:",
+    "options": ["HCl", "H₂SO₃", "H₂SO₄", "H₂S"],
+    "answer": "H₂SO₄",
+    "explanation": "Sulfuric acid has the formula H₂SO₄ — two hydrogen atoms, one sulfur atom, and four oxygen atoms.",
+    "category": "Chemical Formulas"
+  },
+  {
+    "id": 11,
+    "question": "How many atoms are in one molecule of glucose (C₆H₁₂O₆)?",
+    "options": ["12", "18", "24", "6"],
+    "answer": "24",
+    "explanation": "C₆H₁₂O₆ contains 6 carbon + 12 hydrogen + 6 oxygen = 24 atoms total.",
+    "category": "Chemical Formulas"
+  },
+  {
+    "id": 12,
+    "question": "What type of reaction is: CaCO₃ → CaO + CO₂?",
+    "options": ["Combination", "Decomposition", "Displacement", "Neutralisation"],
+    "answer": "Decomposition",
+    "explanation": "One compound (CaCO₃) breaks down into two simpler substances (CaO and CO₂), which is the definition of decomposition.",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 13,
+    "question": "The colour of phenolphthalein in acidic solution is:",
+    "options": ["Pink", "Yellow", "Colourless", "Blue"],
+    "answer": "Colourless",
+    "explanation": "Phenolphthalein is colourless in acidic and neutral solutions, and turns pink/magenta in basic conditions.",
+    "category": "Titration"
+  },
+  {
+    "id": 14,
+    "question": "What is Avogadro's number?",
+    "options": ["6.022 × 10²¹", "6.022 × 10²³", "6.022 × 10²⁵", "1.602 × 10⁻¹⁹"],
+    "answer": "6.022 × 10²³",
+    "explanation": "Avogadro's number (Nₐ) = 6.022 × 10²³ mol⁻¹. It is the number of particles in one mole of a substance.",
+    "category": "Basic Chemistry"
+  },
+  {
+    "id": 15,
+    "question": "Which of the following is a strong acid?",
+    "options": ["Acetic acid (CH₃COOH)", "Carbonic acid (H₂CO₃)", "Hydrochloric acid (HCl)", "Citric acid"],
+    "answer": "Hydrochloric acid (HCl)",
+    "explanation": "HCl is a strong acid because it fully dissociates in water. Acetic acid, carbonic acid, and citric acid are weak acids.",
+    "category": "pH"
+  },
+  {
+    "id": 16,
+    "question": "In M₁V₁ = M₂V₂, what does M represent?",
+    "options": ["Mass", "Molarity (concentration)", "Moles", "Molecular mass"],
+    "answer": "Molarity (concentration)",
+    "explanation": "In the dilution/titration formula M₁V₁ = M₂V₂, M is molarity (concentration in mol/L) and V is volume.",
+    "category": "Titration"
+  },
+  {
+    "id": 17,
+    "question": "The colour of methyl orange in basic solution is:",
+    "options": ["Red", "Orange", "Yellow", "Pink"],
+    "answer": "Yellow",
+    "explanation": "Methyl orange is red in acidic solution, orange near the endpoint, and yellow in basic/neutral solution.",
+    "category": "Titration"
+  },
+  {
+    "id": 18,
+    "question": "Which element has the chemical symbol 'Fe'?",
+    "options": ["Fluorine", "Francium", "Iron", "Fermium"],
+    "answer": "Iron",
+    "explanation": "'Fe' comes from the Latin word 'Ferrum', meaning iron.",
+    "category": "Periodic Table"
+  },
+  {
+    "id": 19,
+    "question": "What is the molar mass of NaCl (table salt)?",
+    "options": ["23 g/mol", "35.5 g/mol", "58.5 g/mol", "74 g/mol"],
+    "answer": "58.5 g/mol",
+    "explanation": "NaCl: Na (22.99) + Cl (35.45) = 58.44 ≈ 58.5 g/mol.",
+    "category": "Molar Mass"
+  },
+  {
+    "id": 20,
+    "question": "A neutralisation reaction always produces:",
+    "options": ["A gas and water", "Salt and water", "An acid and a base", "A precipitate only"],
+    "answer": "Salt and water",
+    "explanation": "The general equation for neutralisation is: Acid + Base → Salt + Water.",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 21,
+    "question": "What is the approximate [H⁺] concentration at pH 3 (at standard conditions)?",
+    "options": ["1 × 10⁻¹ mol/L", "1 × 10⁻³ mol/L", "3 × 10⁻⁷ mol/L", "1 × 10⁻¹¹ mol/L"],
+    "answer": "1 × 10⁻³ mol/L",
+    "explanation": "pH = -log[H⁺], so [H⁺] = 10⁻pH = 10⁻³ mol/L at pH 3 (ideal dilute solution at 25°C).",
+    "category": "pH"
+  },
+  {
+    "id": 22,
+    "question": "In the periodic table, elements in the same group have the same:",
+    "options": ["Atomic mass", "Number of neutrons", "Number of valence electrons", "Atomic number"],
+    "answer": "Number of valence electrons",
+    "explanation": "Elements in the same group (vertical column) have the same number of valence electrons, giving them similar chemical properties.",
+    "category": "Periodic Table"
+  },
+  {
+    "id": 23,
+    "question": "The formula Ca(OH)₂ represents:",
+    "options": ["Calcium oxide", "Calcium carbonate", "Calcium hydroxide", "Calcium chloride"],
+    "answer": "Calcium hydroxide",
+    "explanation": "Ca(OH)₂ is calcium hydroxide, also known as slaked lime. It contains Ca²⁺ and two OH⁻ ions.",
+    "category": "Chemical Formulas"
+  },
+  {
+    "id": 24,
+    "question": "Which gas turns limewater milky?",
+    "options": ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"],
+    "answer": "Carbon dioxide",
+    "explanation": "CO₂ reacts with Ca(OH)₂ (limewater) to form insoluble CaCO₃: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O.",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 25,
+    "question": "One mole of any substance contains how many formula units?",
+    "options": ["1.602 × 10²³", "3.011 × 10²³", "6.022 × 10²³", "12.044 × 10²³"],
+    "answer": "6.022 × 10²³",
+    "explanation": "By definition, one mole contains Avogadro's number of particles: 6.022 × 10²³.",
+    "category": "Basic Chemistry"
+  },
+  {
+    "id": 26,
+    "question": "What is the balanced equation for the formation of water?",
+    "options": ["H₂ + O₂ → H₂O", "H₂ + O → H₂O", "2H₂ + O₂ → 2H₂O", "4H₂ + 2O₂ → 4H₂O (simplified)"],
+    "answer": "2H₂ + O₂ → 2H₂O",
+    "explanation": "2H₂ + O₂ → 2H₂O is the correctly balanced equation (4H on each side, 2O on each side).",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 27,
+    "question": "What is the chemical formula for carbon dioxide?",
+    "options": ["CO", "CO₂", "C₂O", "CO₃"],
+    "answer": "CO₂",
+    "explanation": "Carbon dioxide consists of one carbon atom bonded to two oxygen atoms: CO₂.",
+    "category": "Chemical Formulas"
+  },
+  {
+    "id": 28,
+    "question": "A solution with pH 10 is:",
+    "options": ["Strongly acidic", "Weakly acidic", "Neutral", "Basic"],
+    "answer": "Basic",
+    "explanation": "pH > 7 indicates a basic (alkaline) solution. pH 10 means [OH⁻] > [H⁺].",
+    "category": "pH"
+  },
+  {
+    "id": 29,
+    "question": "In a titration, the point where the indicator changes colour is called the:",
+    "options": ["Equivalence point", "Endpoint", "Neutral point", "Buffer point"],
+    "answer": "Endpoint",
+    "explanation": "The endpoint is when the indicator changes colour. The equivalence point is when moles of acid = moles of base. They are close but not identical.",
+    "category": "Titration"
+  },
+  {
+    "id": 30,
+    "question": "What is the number of electrons in a neutral atom equal to?",
+    "options": ["Mass number", "Number of neutrons", "Atomic number", "Number of protons + neutrons"],
+    "answer": "Atomic number",
+    "explanation": "In a neutral atom, the number of electrons equals the number of protons, which equals the atomic number.",
+    "category": "Basic Chemistry"
+  },
+  {
+    "id": 31,
+    "question": "The molar mass of CO₂ is approximately:",
+    "options": ["28 g/mol", "32 g/mol", "44 g/mol", "40 g/mol"],
+    "answer": "44 g/mol",
+    "explanation": "CO₂: C (12.011) + 2 × O (15.999) = 12.011 + 31.998 = 44.009 ≈ 44 g/mol.",
+    "category": "Molar Mass"
+  },
+  {
+    "id": 32,
+    "question": "Which of the following is an example of a double displacement reaction?",
+    "options": ["Zn + CuSO₄ → ZnSO₄ + Cu", "2H₂ + O₂ → 2H₂O", "AgNO₃ + NaCl → AgCl + NaNO₃", "CaCO₃ → CaO + CO₂"],
+    "answer": "AgNO₃ + NaCl → AgCl + NaNO₃",
+    "explanation": "In AgNO₃ + NaCl → AgCl + NaNO₃, two ionic compounds exchange their anions — a double displacement (metathesis) reaction.",
+    "category": "Chemical Reactions"
+  },
+  {
+    "id": 33,
+    "question": "The symbol 'K' on the periodic table represents:",
+    "options": ["Krypton", "Potassium", "Calcium", "Cobalt"],
+    "answer": "Potassium",
+    "explanation": "'K' comes from the Latin word 'Kalium'. Krypton's symbol is 'Kr'.",
+    "category": "Periodic Table"
+  },
+  {
+    "id": 34,
+    "question": "How many oxygen atoms are in one molecule of H₂SO₄?",
+    "options": ["1", "2", "3", "4"],
+    "answer": "4",
+    "explanation": "H₂SO₄ (sulfuric acid) contains 4 oxygen atoms, 2 hydrogen atoms, and 1 sulfur atom.",
+    "category": "Chemical Formulas"
+  },
+  {
+    "id": 35,
+    "question": "What colour does litmus paper turn in an acidic solution?",
+    "options": ["Blue", "Green", "Red", "Yellow"],
+    "answer": "Red",
+    "explanation": "Litmus turns red in acidic solutions (pH < 7) and blue in basic solutions (pH > 7).",
+    "category": "pH"
+  }
+]

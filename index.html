@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1b4b">
+  <meta name="description" content="ChemLab — an interactive virtual chemistry laboratory for students.">
+  <title>ChemLab — Virtual Chemistry Laboratory</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="Dashboard" aria-label="ChemLab Dashboard">
+        <span class="brand-mark">Cu</span>
+        <span><strong>ChemLab</strong><small>Virtual Laboratory</small></span>
+      </a>
+      <div class="sidebar-rule"></div>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="sidebar-footer">B.Sc. Chemistry · Academic Edition</div>
+    </aside>
+    <main class="main-area">
+      <header class="mobile-header">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+        <strong>ChemLab</strong>
+        <span class="mobile-spacer"></span>
+      </header>
+      <div id="app" class="page-host" aria-live="polite">
+        <div class="loading-state"><div class="loader"></div><span>Loading ChemLab…</span></div>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
