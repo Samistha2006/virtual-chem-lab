@@ -267,7 +267,15 @@ function renderTitration() {
     points.push([volume, phAtVolume(acidMolarity, acidVolume, baseMolarity, volume, acidValency, baseValency)]);
   }
   const ph = phAtVolume(acidMolarity, acidVolume, baseMolarity, titrantVolume, acidValency, baseValency);
-  const indicatorColor = indicators[indicator][0];
+  const [acidIndicatorColor, baseIndicatorColor, , transitionHigh] = indicators[indicator];
+  const indicatorColor = ph >= transitionHigh ? baseIndicatorColor : acidIndicatorColor;
+  const flaskColor = ph < 4 ? "#8B0000" : ph < 6 ? "#CC5500" : ph < 7.5 ? "#006600" : ph < 9 ? "#0055AA" : "#4B0082";
+  const buretteFillHeight = Math.max(4, 102 * (1 - Math.min(titrantVolume, 50) / 50));
+  const liquidLevel = .55 + Math.min(titrantVolume / Math.max(endpoint, 1), 1) * .14;
+  const liquidSurface = 260 - liquidLevel * 76;
+  const dropActive = titrantVolume > 0;
+  const atEndpoint = Math.abs(titrantVolume - endpoint) < .6;
+  const status = !titrantVolume ? "Ready" : atEndpoint ? "Endpoint reached" : titrantVolume > endpoint ? "Excess titrant" : "Titrating...";
   return `<div class="page-content">
     <div class="panel-grid">
       <section class="panel"><div class="panel-head">Experiment Setup</div><div class="panel-body">
@@ -292,11 +300,59 @@ function renderTitration() {
       </div></section>
       <div>
         <section class="panel"><div class="panel-head">Virtual Apparatus</div><div class="panel-body">
+          <div class="titration-visual">
+            <svg class="titration-svg" viewBox="0 0 540 290" role="img" aria-label="Animated burette dripping titrant into an indicator-filled conical flask">
+              <defs>
+                <clipPath id="titration-flask-clip"><path d="M250 182 L250 205 L198 247 Q193 257 207 260 H333 Q347 257 342 247 L290 205 L290 182 Z"/></clipPath>
+                <linearGradient id="titration-burette-liquid" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#2378e8"/><stop offset="1" stop-color="#003399"/>
+                </linearGradient>
+              </defs>
+              <rect width="540" height="290" rx="10" fill="#08142d"/>
+              <g class="apparatus-labels" fill="#cbd7eb" font-size="12" font-family="Segoe UI, Arial, sans-serif">
+                <text x="270" y="16" text-anchor="middle">Burette · ${esc(base.split(" (")[0])}</text>
+                <text x="270" y="282" text-anchor="middle">Acid + indicator</text>
+                <text x="379" y="110" text-anchor="middle">Thermometer</text>
+              </g>
+              <rect x="258" y="30" width="24" height="102" rx="2" fill="#0a1a40" stroke="#00d4ff" stroke-width="2"/>
+              <rect x="260" y="31" width="20" height="${buretteFillHeight}" fill="url(#titration-burette-liquid)"/>
+              <g stroke="#e0b040" stroke-width="1">
+                ${[0, 1, 2, 3, 4].map(i => `<line x1="270" y1="${39 + i * 21}" x2="282" y2="${39 + i * 21}"/>`).join("")}
+              </g>
+              <g fill="#cbd7eb" font-size="9" font-family="Segoe UI, Arial, sans-serif">
+                ${[0, 5, 10, 15, 20].map((value, i) => `<text x="288" y="${42 + i * 21}">${value}</text>`).join("")}
+              </g>
+              <line x1="270" y1="132" x2="270" y2="158" stroke="#00d4ff" stroke-width="3"/>
+              <line x1="260" y1="140" x2="280" y2="140" stroke="#e0b040" stroke-width="3"/>
+              <line x1="270" y1="158" x2="270" y2="180" stroke="#00d4ff" stroke-width="2"/>
+              ${dropActive ? `<ellipse class="titration-drop" cx="270" cy="164" rx="4" ry="7" fill="#00d4ff"/>` : ""}
+              <g>
+                <rect x="373" y="129" width="12" height="82" rx="6" fill="#102044" stroke="#9bb5df" stroke-width="2"/>
+                <circle cx="379" cy="218" r="11" fill="#b42318" stroke="#9bb5df" stroke-width="2"/>
+                <rect x="377" y="170" width="4" height="45" fill="#e05252"/>
+                <text x="379" y="122" text-anchor="middle" fill="#e0b040" font-size="11">T</text>
+              </g>
+              <g clip-path="url(#titration-flask-clip)">
+                <path d="M198 ${liquidSurface} Q270 ${liquidSurface - 5} 342 ${liquidSurface} L350 270 H190 Z" fill="${flaskColor}" opacity=".88"/>
+                <path d="M210 ${liquidSurface} Q270 ${liquidSurface - 4} 330 ${liquidSurface}" fill="none" stroke="#aaeeff" stroke-width="2"/>
+                <circle class="flask-bubble bubble-one" cx="242" cy="232" r="4"/>
+                <circle class="flask-bubble bubble-two" cx="286" cy="240" r="3"/>
+                <circle class="flask-bubble bubble-three" cx="309" cy="225" r="3"/>
+              </g>
+              <path d="M250 182 L250 205 L198 247 Q193 257 207 260 H333 Q347 257 342 247 L290 205 L290 182" fill="none" stroke="#00d4ff" stroke-width="3"/>
+              <line x1="250" y1="182" x2="290" y2="182" stroke="#00d4ff" stroke-width="3"/>
+              <g class="titration-stirrer" stroke="#e0b040" stroke-width="3" stroke-linecap="round">
+                <line x1="245" y1="231" x2="295" y2="231"/>
+                <line x1="270" y1="209" x2="270" y2="251" opacity=".65"/>
+              </g>
+              <text x="270" y="271" text-anchor="middle" fill="#e0b040" font-size="11">${titrantVolume.toFixed(1)} mL added</text>
+            </svg>
+          </div>
           <div class="form-grid">
             <div class="result"><span class="muted-on-blue">Volume added</span><h3>${titrantVolume.toFixed(2)} mL</h3></div>
             <div class="result"><span class="muted-on-blue">Current pH</span><h3>${titrantVolume ? ph.toFixed(2) : "—"}</h3><span class="indicator-dot" style="background:${indicatorColor}"></span></div>
             <div class="result"><span class="muted-on-blue">Equivalence volume</span><h3>${endpoint.toFixed(2)} mL</h3></div>
-            <div class="result"><span class="muted-on-blue">Status</span><h3>${titrantVolume >= endpoint ? "Endpoint passed" : "Ready"}</h3></div>
+            <div class="result"><span class="muted-on-blue">Status</span><h3>${status}</h3></div>
           </div>
           <div class="notice">The simulation assumes complete dissociation for a strong acid–strong base titration.</div>
         </div></section>
@@ -316,12 +372,18 @@ function renderPhResult(value = phValue) {
   const classification = value < 7 ? "Acidic" : value > 7 ? "Basic" : "Neutral";
   const color = colorForPh(value);
   const h = Math.pow(10, -value);
+  const markerPosition = Math.max(0, Math.min(14, value)) / 14 * 100;
   const scale = Array.from({ length: 15 }, (_, i) =>
     `<button type="button" title="pH ${i}" style="background:${colorForPh(i)}" data-action="set-ph" data-value="${i}">${i}</button>`).join("");
   return `<div class="result">
     <div class="form-grid"><div><span class="muted-on-blue">Classification</span><h3>${classification}</h3></div>
       <div><span class="muted-on-blue">Hydrogen ion concentration</span><h3>${h.toExponential(3)} mol/L</h3></div></div>
-    <div class="ph-scale">${scale}</div>
+    <div class="ph-scale-wrap" aria-label="pH scale with current value marked">
+      <div class="ph-scale-marker" style="left:clamp(7px, ${markerPosition}%, calc(100% - 7px))" aria-hidden="true">
+        <span class="ph-marker-label">pH ${value.toFixed(2)}</span><span class="ph-marker-stem"></span><span class="ph-marker-arrow"></span>
+      </div>
+      <div class="ph-scale">${scale}</div>
+    </div>
     <p class="muted-on-blue">Universal indicator estimate for pH ${value.toFixed(2)}.</p>
     <span class="indicator-dot" style="background:${color}"></span>
   </div>`;
@@ -429,6 +491,33 @@ function calculateMass(formula) {
 
 function renderMolarMass() {
   const result = molarResult;
+  const renderAtom = item => {
+    const symbol = esc(item.symbol);
+    const atomicNumber = Number(elements[item.symbol].atomic_number);
+    const electronCount = Math.min(atomicNumber, 8);
+    const orbits = [{ rx: 55, ry: 20, angle: 0 }, { rx: 40, ry: 15, angle: 60 }, { rx: 45, ry: 18, angle: 120 }];
+    const electrons = Array.from({ length: electronCount }, (_, index) => {
+      const orbit = orbits[index % orbits.length];
+      const phase = (index * 360 / electronCount + (index % 3) * 24) % 360;
+      const duration = 4 + (index % 3) * 1.4;
+      return `<g transform="rotate(${orbit.angle} 80 80)"><circle class="atom-electron" cx="${80 + orbit.rx}" cy="80" r="3.5" fill="#00d4ff">
+        <animateTransform attributeName="transform" type="rotate" from="${phase} 80 80" to="${phase + 360} 80 80" dur="${duration}s" repeatCount="indefinite"/>
+      </circle></g>`;
+    }).join("");
+    const orbitMarkup = orbits.map(orbit =>
+      `<ellipse cx="80" cy="80" rx="${orbit.rx}" ry="${orbit.ry}" transform="rotate(${orbit.angle} 80 80)"/>`).join("");
+    return `<article class="atom-card">
+      <h4>${esc(item.name)} <span>(${symbol})</span></h4>
+      <svg class="atom-svg" viewBox="0 0 160 160" role="img" aria-label="${esc(item.name)} atom showing ${electronCount} electron markers">
+        <g class="atom-orbits">${orbitMarkup}</g>
+        <circle cx="80" cy="80" r="22" fill="#001a33"/><circle cx="80" cy="80" r="16" fill="#002244"/>
+        <circle cx="80" cy="80" r="11" fill="#003366"/><circle cx="80" cy="80" r="9" fill="#004488" stroke="#00d4ff"/>
+        <text class="atom-symbol" x="80" y="84" text-anchor="middle">${symbol}</text>
+        ${electrons}
+      </svg>
+      <p>Atomic number: ${atomicNumber} · ${electronCount} electron markers</p>
+    </article>`;
+  };
   return `<div class="page-content panel-grid">
     <section class="panel"><div class="panel-head">Enter Chemical Formula</div><div class="panel-body">
       <form id="molar-form">
@@ -446,7 +535,11 @@ function renderMolarMass() {
         <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Element</th><th>Count</th><th>Atomic mass</th><th>Contribution</th></tr></thead>
         <tbody>${result.breakdown.map(item => `<tr><td>${esc(item.symbol)}</td><td>${esc(item.name)}</td><td>${item.count}</td><td>${item.atomicMass}</td><td>${item.contribution.toFixed(4)}</td></tr>`).join("")}</tbody>
         <tfoot><tr><th colspan="4">Total molar mass</th><th>${result.total.toFixed(4)} g/mol</th></tr></tfoot></table></div>
-        <p class="muted-on-blue">Calculation: Σ (atomic mass × number of atoms), using the project’s IUPAC atomic-mass data.</p>`
+        <p class="muted-on-blue">Calculation: Σ (atomic mass × number of atoms), using the project’s IUPAC atomic-mass data.</p>
+        <div class="atom-visualization"><h3 class="gold">Atomic Structure Visualization</h3>
+          <div class="atom-grid">${result.breakdown.slice(0, 4).map(renderAtom).join("")}</div>
+          ${result.breakdown.length > 4 ? `<p class="muted-on-blue">Showing the first four elements in this formula.</p>` : ""}
+        </div>`
         : `<div class="empty">Enter a formula to see its molar mass and element-by-element calculation.</div>`}
     </div></section>
   </div>`;
@@ -834,8 +927,9 @@ function updateTitrationConfig() {
 
 async function autoTitrate() {
   const form = document.getElementById("titration-form");
-  const settings = updateTitrationConfig();
   if (!form.reportValidity()) return;
+  titrationConfig = updateTitrationConfig();
+  const settings = titrationConfig;
   const acidValency = (ACIDS.find(item => item[0] === settings.acid) || [null, 1])[1];
   const baseValency = (BASES.find(item => item[0] === settings.base) || [null, 1])[1];
   const endpoint = settings.acidMolarity * settings.acidVolume * acidValency / (settings.baseMolarity * baseValency);
