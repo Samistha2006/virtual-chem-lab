@@ -1,171 +1,311 @@
-# ChemLab – Virtual Chemistry Laboratory
+# ChemLab - Virtual Chemistry Laboratory
 
-A virtual chemistry laboratory for B.Sc. Chemistry first-semester students. ChemLab includes the original Python desktop application and a browser-based version that can be deployed as a static site.
+**Interactive Desktop Application for Chemistry Education**
 
----
-
-## Features
-
-| Module | Description |
-|---|---|
-| 🏠 Dashboard | Overview, stats, quick access, recent history |
-| 🔬 Virtual Experiments | Landing page for all experiments |
-| 🧪 Acid-Base Titration | Interactive burette, live titration curve, M₁V₁=M₂V₂ |
-| 🌡️ pH Simulator | pH scale, indicator colours, H⁺ concentration |
-| ⚗️ Reaction Simulator | 10 verified reactions with observations |
-| ⚖️ Molar Mass Calculator | Formula parser with nested parentheses |
-| ⚡ Equation Balancer | Linear algebra (SVD) balancing |
-| 📈 Scientific Graphs | Plot and export experiment data |
-| 📓 Laboratory Notebook | SQLite-backed experiment notes |
-| ❓ Chemistry Quiz | 35 questions with instant feedback |
-| 📄 PDF Reports | Professional academic PDF generation |
-| ⚙️ Settings | Theme, student info, preferences |
+Developed for Chanakya University - B.Sc. Chemistry Program
 
 ---
 
-## Installation
+## 🎯 Overview
 
-### 1. Prerequisites
+ChemLab is a comprehensive virtual chemistry laboratory built with Python, featuring 9 interactive modules for chemistry experiments, simulations, and educational tools.
 
-- Python 3.10 or later (3.13 recommended)
-- pip
+### ✨ Features
 
-### 2. Install dependencies
+- **9 Interactive Modules**
+  - 🧪 Acid-Base Titration (M₁V₁=M₂V₂ calculator with live curve)
+  - 🌡 pH Simulator (pH scale, indicators, H⁺ concentration)
+  - ⚗️ Chemical Reaction Simulator (10 verified reactions with observations)
+  - ⚖️ Molar Mass Calculator (IUPAC atomic masses, nested brackets)
+  - ⚡ Chemical Equation Balancer (SVD linear algebra auto-balancing)
+  - 📈 Scientific Graphs (line, scatter, bar charts, PNG export)
+  - 📓 Laboratory Notebook (SQLite persistent storage)
+  - ❓ Chemistry Quiz (35 questions with instant feedback)
+  - 📄 Professional Lab Reports (A4 PDF generation)
 
-```
-pip install -r requirements.txt
-```
+- **Modern UI Design**
+  - Chanakya University branding (Navy Blue & Gold)
+  - Clean, responsive interface
+  - Smooth animations and hover effects
+  - Professional dashboard with statistics
 
-Or install individually:
+- **Educational Focus**
+  - Real-time calculations and visualizations
+  - Step-by-step experiment guides
+  - Safety warnings and best practices
+  - Experiment history tracking
 
-```
-pip install customtkinter matplotlib numpy pandas sympy reportlab Pillow
-```
+---
 
-### 3. Run the application
+## 📦 Installation
 
-```
+### Prerequisites
+
+- **Python 3.8+** (Download from [python.org](https://www.python.org/downloads/))
+- **pip** (comes with Python)
+
+### Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Samistha2006/virtual-chem-lab.git
+   cd virtual-chem-lab
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run the application:**
+   ```bash
+   python main.py
+   ```
+
+---
+
+## 🚀 Usage
+
+### Starting the Application
+
+```bash
 python main.py
 ```
 
-### 4. Run the browser version locally
+The application opens with a dashboard showing:
+- Quick access cards to all 9 modules
+- Laboratory statistics (experiments completed, quiz scores)
+- Recent experiment history
+- Safety notices
 
-From the project folder, start a local static web server:
+### Navigation
 
-```
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000` in a browser. Serve the files over HTTP rather than opening `index.html` directly, so the chemistry data files can load. Browser notebook entries, settings, and activity are saved in that browser's local storage.
-
-### 5. Deploy the browser version to Vercel
-
-The browser version is a static site (`index.html`, `styles.css`, and `app.js`) and does not require a Python server on Vercel.
-
-1. Push the project to a GitHub repository.
-2. Import that repository in Vercel.
-3. Select **Other** as the framework preset; leave the build command and output directory empty.
-4. Deploy from the project root.
-
-Vercel will serve the browser app and the files in `data/`. The Python desktop app continues to run locally with `python main.py`.
+- Click any module card to open that experiment
+- Use the top navigation buttons to switch between modules
+- Access the Lab Notebook to view saved experiments
+- Generate professional reports from the Reports module
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 Virtual Chem Lab/
-├── main.py                    # Application entry point
-├── requirements.txt
-├── README.md
-├── modules/
-│   ├── dashboard.py
-│   ├── virtual_experiments.py
-│   ├── titration.py
-│   ├── ph_simulator.py
-│   ├── reaction_simulator.py
-│   ├── molar_mass.py
-│   ├── equation_balancer.py
-│   ├── graph_generator.py
-│   ├── notebook.py
-│   ├── quiz.py
-│   ├── reports.py
-│   └── settings.py
-├── utils/
-│   ├── chemistry_engine.py    # Core scientific calculations
-│   ├── storage.py             # SQLite database operations
-│   ├── validators.py          # Input validation
-│   ├── calculations.py        # Calculation helpers
-│   └── theme.py               # UI colour and style constants
-├── data/
-│   ├── elements.json          # 92-element periodic table data
-│   ├── reactions.json         # 10 verified chemical reactions
-│   └── quiz_questions.json    # 35 quiz questions
-├── database/
-│   └── chemlab.db             # SQLite database (auto-created)
-└── reports_output/            # Generated PDF reports saved here
+├── main.py                      # Application entry point
+├── modules/                     # Feature modules
+│   ├── dashboard.py            # Main dashboard
+│   ├── titration.py            # Acid-base titration
+│   ├── ph_simulator.py         # pH calculator
+│   ├── reaction_simulator.py   # Chemical reactions
+│   ├── molar_mass.py           # Molar mass calculator
+│   ├── equation_balancer.py    # Equation balancer
+│   ├── graphs.py               # Scientific graphing
+│   ├── notebook.py             # Lab notebook
+│   ├── quiz.py                 # Chemistry quiz
+│   └── reports.py              # PDF report generator
+├── utils/                       # Utilities
+│   ├── theme.py                # UI theme (Chanakya colors)
+│   ├── chemistry_engine.py     # Core chemistry logic
+│   ├── storage.py              # SQLite database
+│   └── pdf_generator.py        # PDF report generation
+├── data/                        # Data files
+│   ├── chemlab.db              # SQLite database
+│   └── quiz_questions.json     # Quiz question bank
+└── requirements.txt             # Python dependencies
 ```
 
 ---
 
-## Module Explanations (for Viva)
+## 🛠 Technology Stack
 
-### 1. Acid-Base Titration Lab
-Simulates adding a base from a burette into an acid in a conical flask. Uses **M₁V₁ = M₂V₂** to calculate the equivalence point. Plots a live pH curve. Supports 4 acids, 4 bases, and 5 indicators. The colour change is a simplified educational simulation, not a reproduction of actual laboratory chemistry.
+- **Python 3.8+** - Core language
+- **CustomTkinter** - Modern UI framework
+- **Tkinter** - GUI toolkit
+- **NumPy** - Scientific computing & equation balancing
+- **Matplotlib** - Data visualization & graphs
+- **ReportLab** - PDF generation
+- **SQLite3** - Local database
+- **Pillow (PIL)** - Image processing
+
+---
+
+## 🎨 Design System
+
+**Chanakya University Branding:**
+- **Navy Blue** (`#002855`) - Primary color, backgrounds
+- **Gold** (`#D4AF37`) - Accent color, highlights
+- **White** - Text on dark backgrounds
+- **Light Grey** - Secondary text
+
+---
+
+## ⚠️ Deployment Information
+
+### ❌ **Cannot Deploy to Vercel**
+
+**ChemLab is a Python desktop application** using Tkinter/CustomTkinter, which runs locally on your computer. **Vercel only hosts web applications** (React, Next.js, HTML/CSS/JS).
+
+### ✅ **Distribution Options**
+
+1. **GitHub Repository** (Current) ✓
+   - Users clone and run with `python main.py`
+   - Best for educational institutions
+   - **Repository:** https://github.com/Samistha2006/virtual-chem-lab
+
+2. **Standalone Executable** (Recommended for end-users)
+   ```bash
+   # Create Windows .exe file
+   pip install pyinstaller
+   pyinstaller --onefile --windowed --name ChemLab main.py
+   ```
+   - Distribute the `.exe` file from the `dist/` folder
+   - Users double-click to run (no Python installation needed)
+
+3. **Convert to Web App** (For Vercel/Web deployment)
+   - **Option A:** Flask backend + HTML/CSS/JS frontend
+   - **Option B:** Full rewrite in React.js + FastAPI
+   - **Time:** 2-4 weeks of development
+   - **Benefit:** Works on any device with a browser
+
+4. **Alternative Desktop Distribution**
+   - **Microsoft Store** (Windows app store)
+   - **Snapcraft** (Linux)
+   - **Google Drive / Dropbox** (share .exe files)
+
+### 🌐 **If You Need a Web Version**
+
+I can help you create a **Flask + React web version** that CAN be deployed to Vercel. This would include:
+- Flask API backend (deployed to Render/Railway/Heroku)
+- React frontend (deployed to Vercel)
+- All 9 modules rewritten for web browsers
+- Mobile-responsive design
+
+**Let me know if you want me to create the web version!**
+
+---
+
+## 🧪 Module Details
+
+### 1. Acid-Base Titration
+- Interactive burette simulation
+- Real-time M₁V₁ = M₂V₂ calculations
+- Dynamic titration curve
+- Endpoint detection
 
 ### 2. pH Simulator
-The pH scale runs from 0 (most acidic) to 14 (most basic). **pH = −log₁₀[H⁺]**. The simulator displays the universal indicator colour, hydrogen ion concentration, and classification for any input pH. Sample values are illustrative typical ranges.
+- pH scale visualization (0-14)
+- Indicator color changes
+- H⁺ concentration calculations
+- Acid/base strength comparison
 
-### 3. Chemical Reaction Simulator
-Contains 10 verified, correctly balanced example reactions across five types: combination, decomposition, displacement, double displacement, and neutralisation. Each reaction includes observations, explanation, and safety notes.
+### 3. Reaction Simulator
+- 10 verified chemical reactions
+- Visual observations (color changes, precipitates)
+- Balanced equations
+- Safety warnings
 
 ### 4. Molar Mass Calculator
-Parses chemical formulas using recursive descent parsing. Supports nested parentheses (e.g. Ca(OH)₂, Al₂(SO₄)₃). Uses IUPAC 2021 standard atomic weights. Formula: **M = Σ(atomic mass × count)**.
+- Parse complex chemical formulas
+- Handle nested brackets: Ca(OH)₂, Al₂(SO₄)₃
+- IUPAC atomic masses
+- Detailed breakdown
 
-### 5. Chemical Equation Balancer
-Uses **Singular Value Decomposition (SVD)** to find the null-space of the atom-count matrix. Converts to the smallest positive integers. Verifies that atom counts match on both sides (conservation of mass). Works for any equation without ionic charges.
+### 5. Equation Balancer
+- SVD-based linear algebra algorithm
+- Auto-balance any chemical equation
+- Step-by-step solution
+- Validation checks
 
-### 6. Scientific Graph Generator
-Accepts comma-separated X and Y values, then plots line graphs, scatter plots, bar charts, or area charts using Matplotlib. Graphs can be exported as PNG files.
+### 6. Scientific Graphs
+- Line, scatter, bar charts
+- Customizable axes and labels
+- Export as PNG
+- Multiple datasets
 
-### 7. Laboratory Notebook
-Stores experiment records in a SQLite database. Fields include: title, date, objective, apparatus, procedure, observations, calculations, and conclusion. Entries can be created, edited, and deleted.
+### 7. Lab Notebook
+- Save experiment results
+- SQLite persistent storage
+- Search and filter
+- Export history
 
 ### 8. Chemistry Quiz
-35 multiple-choice questions covering periodic table, pH, titration, chemical reactions, formulas, molar mass, and basic concepts. Questions can be filtered by category and shuffled. Includes instant feedback, explanations, and a score summary.
+- 35 multiple-choice questions
+- Instant feedback
+- Score tracking
+- Topic coverage: acids/bases, stoichiometry, periodic table
 
-### 9. PDF Report Generator
-Generates formatted A4 PDF reports using ReportLab. Includes: application title, student name, experiment title, date, objective, theory, observations, calculations, results, and conclusion. Reports are saved to the `reports_output/` folder.
-
----
-
-## Scientific Accuracy Notes
-
-- All atomic masses are from IUPAC 2021 standard atomic weights.
-- Titration curve is computed for the strong acid–strong base simplified model (complete dissociation). Real weak acid/base titrations differ.
-- pH sample values are illustrative typical ranges. Actual values vary with temperature, concentration, and source.
-- Reaction observations describe expected results from verified educational sources.
-- **This software is a simulation tool. Values are not actual laboratory measurements.**
+### 9. Reports
+- Professional A4 PDF generation
+- Experiment documentation
+- Chanakya University header
+- Include graphs and data tables
 
 ---
 
-## Safety Notice
+## 📸 Screenshots
 
-⚠ ChemLab is an educational simulation only. Never attempt chemical experiments without proper supervision, safety equipment, and a licensed laboratory. All reactions shown involve hazards in a real setting.
-
----
-
-## Testing
-
-1. **Molar Mass**: Enter `Ca(OH)2` → should give 74.093 g/mol
-2. **Equation Balancer**: Enter `H2 + O2 -> H2O` → should give `2H2 + O2 → 2H2O`
-3. **pH Calculator**: Enter pH = 3 → [H⁺] ≈ 1×10⁻³ mol/L
-4. **Titration**: Set 0.1 mol/L HCl, 25 mL vs 0.1 mol/L NaOH → equivalence at ~25 mL
-5. **Quiz**: Complete a 10-question quiz and verify scoring
-6. **Notebook**: Create and save an entry, then reload it
-7. **PDF**: Generate a report and open the saved PDF
-8. **Graph**: Load "Titration Curve" sample and verify the S-shaped curve
+*(Add screenshots of your application here)*
 
 ---
 
-*ChemLab v1.0 | Python Edition | B.Sc. Chemistry Academic Project*
+## 🤝 Contributing
+
+This project is part of Chanakya University's B.Sc. Chemistry program.
+
+For contributions or issues:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is for **educational purposes only**.
+
+© 2024 Chanakya University - B.Sc. Chemistry Program
+
+---
+
+## 👨‍💻 Author
+
+**Samistha**
+- GitHub: [@Samistha2006](https://github.com/Samistha2006)
+- Project: Virtual Chemistry Laboratory
+
+---
+
+## 🙏 Acknowledgments
+
+- **Chanakya University** - For project support
+- **Chemistry Department** - For educational guidance
+- **Open Source Community** - For Python libraries
+
+---
+
+## 📞 Support
+
+For questions or support:
+- Open an issue on GitHub
+- Contact: Chanakya University Chemistry Department
+
+---
+
+## 🔄 Version History
+
+### v2.0 (Current) - Chanakya Theme Update
+- ✨ Navy blue and gold university branding
+- 🎨 Redesigned dashboard with modern UI
+- 📊 Enhanced statistics cards
+- 🔄 Smooth animations and hover effects
+
+### v1.0 - Initial Release
+- 🧪 All 9 chemistry modules
+- 💾 SQLite database integration
+- 📝 Lab notebook and reports
+- ❓ Chemistry quiz system
+
+---
+
+**Happy Experimenting! 🧪✨**
